@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IPN Estudio — Preparatoria Superior</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="noise-overlay"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">IPN<em>estudio</em></span>
+    </div>
+    <nav class="top-nav">
+      <a href="index.html" class="nav-link active">Inicio</a>
+      <a href="pages/examen.html" class="nav-link">Exámenes</a>
+      <a href="pages/estudio.html" class="nav-link">Estudiar</a>
+    </nav>
+    <!-- Mobile menu button -->
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile nav dropdown -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html" class="mobile-nav-link active">Inicio</a>
+    <a href="pages/examen.html" class="mobile-nav-link">Exámenes</a>
+    <a href="pages/estudio.html" class="mobile-nav-link">Estudiar</a>
+  </div>
+
+  <main class="hero-main">
+    <div class="hero-content">
+      <div class="badge-row">
+        <span class="badge">Temario Oficial IPN 2024</span>
+        <span class="badge badge-alt">IA Integrada</span>
+        <span class="badge" id="ai-status-badge" style="border-color:var(--text3);color:var(--text3);cursor:default">⬤ Verificando IA…</span>
+      </div>
+      <h1 class="hero-title">
+        Tu plataforma de<br>
+        <em class="title-accent">preparación</em><br>
+        para el IPN.
+      </h1>
+      <p class="hero-sub">
+        Estudia inteligente. Practica con exámenes generados por IA,
+        visualiza geometría en tiempo real y domina todos los temas del temario oficial.
+      </p>
+      <div class="hero-cta-row">
+        <a href="pages/examen.html" class="cta-btn cta-primary">
+          <span class="cta-icon">🎯</span>
+          Hacer un Examen
+        </a>
+        <a href="pages/estudio.html" class="cta-btn cta-secondary">
+          <span class="cta-icon">📚</span>
+          Modo Estudio
+        </a>
+      </div>
+
+      <!-- Stats from localStorage -->
+      <div id="stats-section" style="display:none;margin-top:32px;padding:16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)">
+        <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);font-family:var(--font-mono);margin-bottom:12px">TU PROGRESO</div>
+        <div id="stats-content" style="display:flex;gap:24px;flex-wrap:wrap"></div>
+      </div>
+    </div>
+
+    <div class="hero-cards">
+      <a href="pages/examen.html?mode=simulacro" class="feature-card card-exam">
+        <div class="card-number">01</div>
+        <div class="card-icon">📝</div>
+        <h3>Simulacro General</h3>
+        <p>Examen completo con todas las materias del temario oficial IPN. Mide tu nivel real.</p>
+        <span class="card-arrow">→</span>
+      </a>
+
+      <a href="pages/examen.html?mode=materia" class="feature-card card-materia">
+        <div class="card-number">02</div>
+        <div class="card-icon">🔬</div>
+        <h3>Por Materia</h3>
+        <p>Elige Matemáticas, Física, Química, Biología, Historia o Comunicación y practica a fondo.</p>
+        <span class="card-arrow">→</span>
+      </a>
+
+      <a href="pages/examen.html?mode=quiz" class="feature-card card-quiz">
+        <div class="card-number">03</div>
+        <div class="card-icon">⚡</div>
+        <h3>Quiz Rápido</h3>
+        <p>Preguntas aleatorias cronometradas. Ideal para repasar en cualquier momento.</p>
+        <span class="card-arrow">→</span>
+      </a>
+
+      <a href="pages/estudio.html" class="feature-card card-plan">
+        <div class="card-number">04</div>
+        <div class="card-icon">🗓️</div>
+        <h3>Plan de Estudio</h3>
+        <p>Rutinas diarias con material, ejercicios y recursos visuales integrados por tema.</p>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </main>
+
+  <section class="materias-strip">
+    <div class="strip-label">Materias del Temario</div>
+    <div class="materias-row">
+      <div class="materia-chip mat-mat">🔢 Matemáticas</div>
+      <div class="materia-chip mat-fis">⚡ Física</div>
+      <div class="materia-chip mat-qui">🧪 Química</div>
+      <div class="materia-chip mat-bio">🧬 Biología</div>
+      <div class="materia-chip mat-his">🏛️ Historia</div>
+      <div class="materia-chip mat-com">📖 Comunicación</div>
+      <div class="materia-chip mat-ing">🌐 Inglés</div>
+    </div>
+  </section>
+
+  <!-- How to use section -->
+  <section style="position:relative;z-index:1;padding:40px 48px;border-top:1px solid var(--border);max-width:1400px;margin:0 auto">
+    <div style="font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:24px">Cómo usar la plataforma</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px">
+        <div style="font-size:1.5rem;margin-bottom:10px">1️⃣</div>
+        <div style="font-weight:700;margin-bottom:6px">Diagnóstico inicial</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.6">Haz un Simulacro General para ver en qué materias estás más débil.</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px">
+        <div style="font-size:1.5rem;margin-bottom:10px">2️⃣</div>
+        <div style="font-weight:700;margin-bottom:6px">Estudia los temas</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.6">Ve al Modo Estudio, elige tu materia y deja que Gemini AI genere teoría, ejemplos y flashcards.</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px">
+        <div style="font-size:1.5rem;margin-bottom:10px">3️⃣</div>
+        <div style="font-weight:700;margin-bottom:6px">Practica por materia</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.6">Usa el modo "Por Materia" para ejercitarte en los temas donde fallaste.</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px">
+        <div style="font-size:1.5rem;margin-bottom:10px">4️⃣</div>
+        <div style="font-weight:700;margin-bottom:6px">Repite hasta dominar</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.6">Haz quiz rápidos diarios y genera un plan semanal personalizado con IA.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Basado en el Temario Oficial de Educación Superior del IPN · Secretaría Académica</p>
+    <p style="margin-top:6px">
+      <button onclick="limpiarCache()" style="background:transparent;border:none;color:var(--text3);font-size:0.7rem;cursor:pointer;font-family:var(--font-mono);text-decoration:underline">Limpiar caché de IA</button>
+    </p>
+  </footer>
+
+  <script src="js/banco.js"></script>
+  <script>
+    const _devPorts = ['5500','5501','5502','8080'];
+    const API_BASE = _devPorts.includes(location.port) ? 'http://localhost:3000' : '';
+
+    // ===== API STATUS CHECK =====
+    async function checkApiStatus() {
+      const badge = document.getElementById('ai-status-badge');
+      try {
+        const res = await fetch(API_BASE + '/api/health');
+        const data = await res.json();
+        if (data.ok) {
+          badge.textContent = '⬤ IA activa';
+          badge.style.borderColor = 'rgba(74,222,128,0.5)';
+          badge.style.color = 'var(--green)';
+        } else {
+          badge.textContent = '⬤ Sin IA (banco local)';
+          badge.style.borderColor = 'rgba(212,168,50,0.5)';
+          badge.style.color = 'var(--gold)';
+          badge.title = data.message || data.error || 'Gemini no disponible';
+        }
+      } catch {
+        badge.textContent = '⬤ Sin servidor';
+        badge.style.borderColor = 'rgba(248,113,113,0.5)';
+        badge.style.color = 'var(--red)';
+        badge.title = 'El servidor no está corriendo. Ejecuta: npm start';
+      }
+    }
+
+    // ===== STATS =====
+    function loadStats() {
+      const results = JSON.parse(localStorage.getItem('ipn_exam_results') || '[]');
+      if (!results.length) return;
+      const section = document.getElementById('stats-section');
+      const content = document.getElementById('stats-content');
+      section.style.display = 'block';
+
+      const last = results[results.length - 1];
+      const best = results.reduce((b, r) => r.pct > (b.pct || 0) ? r : b, {});
+      const avg = Math.round(results.reduce((s, r) => s + (r.pct || 0), 0) / results.length);
+
+      content.innerHTML = `
+        <div style="text-align:center">
+          <div style="font-size:1.8rem;font-weight:800;font-family:var(--font-mono);color:var(--gold)">${last.pct || 0}%</div>
+          <div style="font-size:0.72rem;color:var(--text3)">Último examen</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:1.8rem;font-weight:800;font-family:var(--font-mono);color:var(--green)">${best.pct || 0}%</div>
+          <div style="font-size:0.72rem;color:var(--text3)">Mejor resultado</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:1.8rem;font-weight:800;font-family:var(--font-mono);color:var(--blue)">${avg}%</div>
+          <div style="font-size:0.72rem;color:var(--text3)">Promedio</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:1.8rem;font-weight:800;font-family:var(--font-mono);color:var(--purple)">${results.length}</div>
+          <div style="font-size:0.72rem;color:var(--text3)">Exámenes hechos</div>
+        </div>`;
+    }
+
+    function limpiarCache() {
+      const prefix = 'ipn_gemini_v2_';
+      const keys = Object.keys(localStorage).filter(k => k.startsWith(prefix));
+      keys.forEach(k => localStorage.removeItem(k));
+      fetch(API_BASE + '/api/clear-cache').catch(() => {});
+      alert(`✅ Caché limpiada (${keys.length} entradas eliminadas). Los próximos contenidos serán regenerados.`);
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mobile-nav');
+      nav.classList.toggle('open');
+    }
+
+    checkApiStatus();
+    loadStats();
+  </script>
+</body>
+</html>
